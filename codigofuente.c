@@ -49,7 +49,7 @@
     int main() {
     srand(time(NULL));
     int opc;
-    int nivel = 9;
+    int nivel = 1;
     int vecsec[MAX];
     int vecusu[MAX];
     int stars = estrellas(nivel);
@@ -68,13 +68,22 @@
         if (continuar == false) {
             printf(ROJO "[X] - ¡Perdiste! Regresas al nivel 1 :( - [X]\n" BLANCO);
             nivel = 1;
+            stars = estrellas(nivel);
             continuar = true;
             limpiarui();
         }
         else if (continuar == true) {
             printf(VERDE "¡Felicidades!\n Pasaste la ronda %d, ¡avanzaste al nivel %d, tamaño arreglo: %d!\n" BLANCO, nivel, nivel+1);
-            nivel ++;
+            if (nivel < MAX) {
+                nivel ++;
             stars = estrellas(nivel);
+            }
+            else {
+                printf(VERDE "Completaste todos los niveles!!\n");
+                nivel=1;
+                stars = estrellas(nivel);
+            }
+            
             dormir();
         }
         break;
@@ -134,7 +143,7 @@
     // * Funciones sobre la UI del juego:
     void limpiarui() {
         printf("\n>> Presione 'Enter' para volver al menú: " );
-        fflush(stdin);
+        limpiarbuffer();
         getchar();
         limpiar();
     }
