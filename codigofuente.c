@@ -52,6 +52,7 @@
     int nivel = 1;
     int vecsec[MAX];
     int vecusu[MAX];
+    int record = 0;
     int stars = estrellas(nivel);
     bool continuar = true;
     do{
@@ -69,6 +70,7 @@
             printf(ROJO "[X] - ¡Perdiste! Regresas al nivel 1 :( - [X]\n" BLANCO);
             nivel = 1;
             stars = estrellas(nivel);
+            record = nivel;
             continuar = true;
             limpiarui();
         }
@@ -209,7 +211,9 @@
     }
 
     int estrellas(int nivel) {
-        return nivel/10;
+        if ((nivel % 10 == 0) && (nivel > record)) {
+            stars += 1;
+        }
     }
     // * Comentarios: 
 
