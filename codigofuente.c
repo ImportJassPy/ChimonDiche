@@ -1,4 +1,4 @@
-/*Chimon Diche - Versión Alpha 0.0.1N30*/
+/*Chimon Diche - Versión Alpha 0.0.1D10*/
 // * Librerias y compatibilidad:
     #include <stdio.h>
     #include <string.h>
@@ -43,7 +43,7 @@
     void limpiarui();
     void limpiarbuffer();
     void menu1(int stars);
-    int estrellas(int nivel);
+    int estrellas(int nivel, int stars, int record);
 
     // * Main:
     int main() {
@@ -53,7 +53,8 @@
     int vecsec[MAX];
     int vecusu[MAX];
     int record = 0;
-    int stars = estrellas(nivel);
+    int stars = 0;
+    stars = estrellas(nivel, stars, record);
     bool continuar = true;
     do{
         limpiar();
@@ -67,23 +68,25 @@
         input(vecusu, nivel);
         continuar = comparar(vecsec, vecusu, nivel, continuar);
         if (continuar == false) {
-            printf(ROJO "[X] - ¡Perdiste! Regresas al nivel 1 :( - [X]\n" BLANCO);
+            if (nivel >= record) {
+                record = nivel;
+            }
+            printf(ROJO "[X] - ¡Perdiste! Regresas al nivel 1 :( - [X]\n Record actual: %d \n" BLANCO, record);
             nivel = 1;
-            stars = estrellas(nivel);
-            record = nivel;
+            stars = estrellas(nivel, stars, record);
             continuar = true;
             limpiarui();
         }
         else if (continuar == true) {
-            printf(VERDE "¡Felicidades!\n Pasaste la ronda %d, ¡avanzaste al nivel %d, tamaño arreglo: %d!\n" BLANCO, nivel, nivel+1);
+            printf(VERDE "¡Felicidades!\n Pasaste la ronda %d, ¡avanzaste al nivel %d!\n" BLANCO, nivel, nivel+1);
             if (nivel < MAX) {
                 nivel ++;
-            stars = estrellas(nivel);
+            stars = estrellas(nivel, stars, record);
             }
             else {
                 printf(VERDE "Completaste todos los niveles!!\n");
                 nivel=1;
-                stars = estrellas(nivel);
+                stars = estrellas(nivel, stars, record);
             }
             
             dormir();
@@ -92,7 +95,7 @@
 
         case 2: 
         limpiar();
-        printf("Estas en el nivel: %d\n", nivel);
+        printf("Estas en el nivel: %d\n Record Actual: %d\n", nivel, record);
         limpiarui();
         break;
 
@@ -210,10 +213,11 @@
         }
     }
 
-    int estrellas(int nivel) {
+    int estrellas(int nivel, int stars, int record) {
         if ((nivel % 10 == 0) && (nivel > record)) {
             stars += 1;
         }
+        return stars;
     }
     // * Comentarios: 
 
@@ -222,9 +226,9 @@
     // Para un funcionamiento óptimo, ejecuten en consola (de su compu, no con shell)
     // Atte: Jassiel
 
-/*¿Cómo leer la versión? [0.0.1] <-- Versión número estandar
-[N29] <-- N simboliza el mes, 29 el día del mes.
-¿Cómo escribirlas? Sería algo como: [0.0.X.MD] <-- X: es el número de la versión en desarrollo.
-M: es la inicial del mes en el que se elaboro.
-D: es el día de ese mes.
-Atte: Juan*/
+    /*¿Cómo leer la versión? [0.0.1] <-- Versión número estandar
+    [N29] <-- N simboliza el mes, 29 el día del mes.
+    ¿Cómo escribirlas? Sería algo como: [0.0.X.MD] <-- X: es el número de la versión en desarrollo.
+    M: es la inicial del mes en el que se elaboro.
+    D: es el día de ese mes.
+    Atte: Juan*/
